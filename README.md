@@ -164,6 +164,8 @@ RetroCookie.reset();                      // forget the choice; the banner shows
 RetroCookie.version;                      // '1.0.1'
 ```
 
+The language buttons stay keyboard-focusable after a language change and announce the selected language through `aria-pressed`.
+
 A "Cookie settings" link in the footer is one line; the dialog returns the focus to it when it closes:
 
 ```html

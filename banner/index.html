@@ -298,6 +298,7 @@
     <a href="?lang=de-DE"><code>?lang=de-DE</code></a> (Deutsche Sprache),
     <a href="?lang=be-BY"><code>?lang=be-BY</code></a> (Беларуская мова),
     <a href="?lang=et-EE"><code>?lang=et-EE</code></a> (Eesti keel).</p>
+  <p>For a first-visit keyboard check, open the demo URL in a fresh browser profile or a <a href="https://cloudbrowser.tv/browser-sandbox">separate Chrome session</a>. Choose a non-English demo, Tab to a language button and press Enter. Focus stays on the selected language button.</p>
   <p>Changed your mind? <button type="button" class="page__btn" id="demoSettings">Cookie settings</button> reopens the dialog with the saved choice. That is <code>RetroCookie.open()</code>, the same call a "Cookie settings" link in your footer would make.</p>
 </div>
 
@@ -646,7 +647,7 @@
       var active = b.dataset.lang === lang;
       b.classList.toggle('cookie__lang-opt--active', active);
       b.classList.toggle('cookie__lang-opt--inactive', !active);
-      b.disabled = active;
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     setView(view);
   }
@@ -747,7 +748,10 @@
   dialog.addEventListener('click', function (e) {
     var el = e.target.closest('[data-action], [data-lang]');
     if (!el || el.disabled) return;
-    if (el.dataset.lang) { setLang(el.dataset.lang); return; }
+    if (el.dataset.lang) {
+      if (el.dataset.lang !== current) setLang(el.dataset.lang);
+      return;
+    }
     switch (el.dataset.action) {
       case 'accept': save(consentAll(true)); break;
       case 'deny':   save(consentAll(false)); break;
