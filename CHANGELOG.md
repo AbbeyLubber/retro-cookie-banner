@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep keyboard focus on the language button after switching and expose the selected language to assistive technology.
+
 ## 1.0.1 — 2026-09-18
 
 Audit and integration release on top of 1.0.0: host-page isolation and accessibility fixes, whole-pixel layout down to 320 px, a public API with events and script gating, a versioned consent record, a configuration object and neutral default texts in all nine languages. Two keyboard behaviours changed.
